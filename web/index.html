@@ -46,20 +46,70 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Puzzle Games",
-    "description": "A suite of 304 minimalist puzzle and brain-training games built with Flutter, including Sudoku, 2048, Minesweeper, memory games and word puzzles.",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Web browser, Android, iOS, Linux, macOS, Windows",
-    "url": "https://vip-4.github.io/Puzzle/",
-    "inLanguage": "en",
-    "isAccessibleForFree": true,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "featureList": [
-      "304 free puzzle games",
-      "Logic, math, memory, word and spatial categories",
-      "Offline-capable minimalist design",
-      "Cross-platform Flutter build"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://vip-4.github.io/Puzzle/#website",
+        "url": "https://vip-4.github.io/Puzzle/",
+        "name": "Puzzle Games",
+        "description": "304 free minimalist puzzle and brain-training games playable in the browser.",
+        "inLanguage": "en",
+        "publisher": { "@type": "Organization", "name": "Puzzle Games" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://vip-4.github.io/Puzzle/#webpage",
+        "url": "https://vip-4.github.io/Puzzle/",
+        "name": "Puzzle Games — 304 Free Brain Games & Logic Puzzles",
+        "description": "Play Sudoku, 2048, Minesweeper, memory and word puzzles free in your browser. Complete game guide and FAQ.",
+        "isPartOf": { "@id": "https://vip-4.github.io/Puzzle/#website" },
+        "about": { "@id": "https://vip-4.github.io/Puzzle/#app" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://vip-4.github.io/Puzzle/#app",
+        "name": "Puzzle Games",
+        "description": "A suite of 304 minimalist puzzle and brain-training games built with Flutter, including Sudoku, 2048, Minesweeper, memory games and word puzzles.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web browser, Android, iOS, Linux, macOS, Windows",
+        "url": "https://vip-4.github.io/Puzzle/",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "304 free puzzle games",
+          "Logic, math, memory, word and spatial categories",
+          "Offline-capable minimalist design",
+          "Cross-platform Flutter build"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://vip-4.github.io/Puzzle/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Puzzle Games?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Puzzle Games is a free suite of 304 minimalist brain-training games built with Flutter. Categories include logic puzzles, math games, memory games, word puzzles and Minesweeper. It runs in the browser and is also available on Android, iOS, Linux, macOS and Windows." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which puzzle games are included?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The suite includes Sudoku, 2048, Minesweeper, Akari, KenKen, N-Back, Memory Palace, Chimp Test, crosswords, word search and more than 300 other logic and brain games." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything to play in the browser?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Open the web page and the Flutter web app loads in a modern browser. The desktop and mobile builds are optional downloads for offline play." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Puzzle Games open source?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The source code is published by sidhant947 on GitHub under the GNU General Public License v3.0 (GPL-3.0). This deployment is a public fork with the original license and attribution preserved." }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -104,6 +154,48 @@
   <div id="loading" class="loading-container">
     <div class="spinner"></div>
   </div>
+
+  <!-- Crawlable, semantic fallback for search engines and generative engines that do not execute JavaScript. -->
+  <noscript>
+    <header>
+      <h1>Puzzle Games — 304 Free Brain Games &amp; Logic Puzzles</h1>
+      <p>A free suite of 304 minimalist puzzle and brain-training games built with Flutter. Play in your browser without installing anything.</p>
+    </header>
+    <main>
+      <article>
+        <section aria-labelledby="about-heading">
+          <h2 id="about-heading">About Puzzle Games</h2>
+          <p>Puzzle Games is a cross-platform collection of more than 300 logic, math, memory, word and spatial puzzles. It is designed for quick, focused play and works offline after installation on supported platforms.</p>
+          <p>The browser version loads the same Flutter application. No account, download or payment is required to play online.</p>
+        </section>
+        <section aria-labelledby="categories-heading">
+          <h2 id="categories-heading">Game categories</h2>
+          <ul>
+            <li><strong>Logic puzzles:</strong> Sudoku, Akari, Einstein Riddle and deduction games.</li>
+            <li><strong>Math games:</strong> 2048, KenKen, arithmetic challenges and number puzzles.</li>
+            <li><strong>Memory games:</strong> N-Back, Memory Palace and Chimp Test.</li>
+            <li><strong>Word games:</strong> Crosswords, word search and typing challenges.</li>
+            <li><strong>Classics:</strong> Minesweeper, Snake variants and spatial puzzles.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <h3>What is Puzzle Games?</h3>
+          <p>Puzzle Games is a free suite of 304 minimalist brain-training games built with Flutter, available in the browser and on major desktop and mobile platforms.</p>
+          <h3>Which puzzle games are included?</h3>
+          <p>The suite includes Sudoku, 2048, Minesweeper, Akari, KenKen, N-Back, Memory Palace, Chimp Test, crosswords, word search and over 300 other puzzles.</p>
+          <h3>Do I need to install anything?</h3>
+          <p>No. Open this page in a modern browser to play online. Optional downloads are available for offline play.</p>
+          <h3>Is Puzzle Games open source?</h3>
+          <p>Yes. The original project by sidhant947 is published on GitHub under the GNU General Public License v3.0. This deployment preserves the original license and attribution.</p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p>Source: <a href="https://github.com/sidhant947/Puzzle">sidhant947/Puzzle</a>. Licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>. Please enable JavaScript to play the games.</p>
+    </footer>
+  </noscript>
+
   <script src="flutter_bootstrap.js" async></script>
 </body>
 
