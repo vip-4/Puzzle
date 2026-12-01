@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:puzzle/l10n/app_localizations.dart';
 import 'package:puzzle/utils/l10n_game_helpers.dart';
@@ -12,6 +12,7 @@ import '../providers/game_providers.dart';
 import '../providers/game_session_provider.dart';
 import '../providers/user_providers.dart';
 import 'tangible.dart';
+import 'confetti_overlay.dart';
 
 class GameCompletionDialog extends ConsumerStatefulWidget {
   final VoidCallback onHome;
@@ -110,7 +111,7 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
 
     final next = nextGame;
 
-    return Dialog(
+    final dialogContent = Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
       insetPadding: const EdgeInsets.symmetric(horizontal: DesignSystem.spaceLG),
@@ -247,7 +248,6 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                           child: Text(
                             l10n.playNext.toUpperCase(),
                             style: const TextStyle(
-                              fontFamily: 'Geist',
                               color: Colors.white,
                               fontWeight: FontWeight.w700,
                               fontSize: DesignSystem.fontSizeMD,
@@ -268,7 +268,6 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                     child: Text(
                       l10n.playAgain.toUpperCase(),
                       style: const TextStyle(
-                        fontFamily: 'Geist',
                         color: Colors.white,
                         fontWeight: FontWeight.w700,
                         fontSize: DesignSystem.fontSizeMD,
@@ -383,7 +382,6 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
                                                             child: Text(
                                                               (next != null && !isSameGame ? reviewL10n.playNext : reviewL10n.playAgain).toUpperCase(),
                                                               style: const TextStyle(
-                                                                fontFamily: 'Geist',
                                                                 color: Colors.white,
                                                                 fontWeight: FontWeight.w700,
                                                                 fontSize: DesignSystem.fontSizeMD,
@@ -462,6 +460,19 @@ class _GameCompletionDialogState extends ConsumerState<GameCompletionDialog> {
           ),
         ),
       ),
+    );
+
+    if (!widget.isVictory) return dialogContent;
+
+    return Stack(
+      children: [
+        const Positioned.fill(
+          child: IgnorePointer(
+            child: ConfettiOverlay(),
+          ),
+        ),
+        dialogContent,
+      ],
     );
   }
 }
